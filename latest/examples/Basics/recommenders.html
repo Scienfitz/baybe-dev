@@ -1449,15 +1449,15 @@ as follows.</p>
 </pre></div>
 </div>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Recommended experiments: 
-           Solvent                Base                        Ligand  \
-207  Butyornitrile  Potassium pivalate  Di-tert-butylphenylphosphine   
-215  Butyornitrile  Potassium pivalate  Di-tert-butylphenylphosphine   
-26     Butyl Ester      Cesium acetate  Di-tert-butylphenylphosphine   
+           Solvent                Base         Ligand  Temperature  \
+195  Butyornitrile  Potassium pivalate  (t-Bu)PhCPhos        120.0   
+14     Butyl Ester      Cesium acetate      BrettPhos        105.0   
+220           DMAc      Cesium acetate  (t-Bu)PhCPhos        105.0   
 
-     Temperature  Concentration  
-207         90.0          0.057  
-215        120.0          0.153  
-26         120.0          0.153  
+     Concentration  
+195          0.057  
+14           0.153  
+220          0.100  
 </pre></div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">add_fake_measurements</span><span class="p">(</span><span class="n">recommendation</span><span class="p">,</span> <span class="n">campaign</span><span class="o">.</span><span class="n">targets</span><span class="p">)</span>
@@ -1466,15 +1466,15 @@ as follows.</p>
 </pre></div>
 </div>
 <div class="highlight-none notranslate"><div class="highlight"><pre><span></span>Recommended experiments with fake measured values: 
-           Solvent                Base                        Ligand  \
-207  Butyornitrile  Potassium pivalate  Di-tert-butylphenylphosphine   
-215  Butyornitrile  Potassium pivalate  Di-tert-butylphenylphosphine   
-26     Butyl Ester      Cesium acetate  Di-tert-butylphenylphosphine   
+           Solvent                Base         Ligand  Temperature  \
+195  Butyornitrile  Potassium pivalate  (t-Bu)PhCPhos        120.0   
+14     Butyl Ester      Cesium acetate      BrettPhos        105.0   
+220           DMAc      Cesium acetate  (t-Bu)PhCPhos        105.0   
 
-     Temperature  Concentration      yield  
-207         90.0          0.057  86.679966  
-215        120.0          0.153  67.020374  
-26         120.0          0.153 -41.930546  
+     Concentration      yield  
+195          0.057  77.209339  
+14           0.153 -94.927649  
+220          0.100  33.651314  
 </pre></div>
 </div>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">campaign</span><span class="o">.</span><span class="n">add_measurements</span><span class="p">(</span><span class="n">recommendation</span><span class="p">)</span>

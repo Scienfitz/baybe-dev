@@ -1396,17 +1396,21 @@ Reflections that leave the parameter range are unproblematic.</p>
 </section>
 <section id="dependency">
 <h3>Dependency<a class="headerlink" href="#dependency" title="Link to this heading">¶</a></h3>
-<p>Each input has an activity pattern <span class="math notranslate nohighlight">\(P(x)\)</span>, which indicates for every
-<a class="reference internal" href="../_autosummary/baybe.symmetries.dependency.DependencySymmetry.html#baybe.symmetries.dependency.DependencySymmetry" title="baybe.symmetries.dependency.DependencySymmetry"><code class="xref py py-class docutils literal notranslate"><span class="pre">DependencySymmetry</span></code></a> whether its condition holds.
-Let <span class="math notranslate nohighlight">\(\tilde{x}\)</span> denote the input with the affected parameters of all its inactive
-dependencies fixed to a constant. Only inputs with equal patterns are correlated:</p>
+<p>A <a class="reference internal" href="../_autosummary/baybe.symmetries.dependency.DependencySymmetry.html#baybe.symmetries.dependency.DependencySymmetry" title="baybe.symmetries.dependency.DependencySymmetry"><code class="xref py py-class docutils literal notranslate"><span class="pre">DependencySymmetry</span></code></a> is enforced in two steps:</p>
+<ol class="arabic simple">
+<li><p><strong>Fixing:</strong> In each input, the affected parameters of all inactive dependencies are
+set to a constant, so that their values do not matter.</p></li>
+<li><p><strong>Masking:</strong> Only inputs with the same <em>activity pattern</em>, i.e. the same combination
+of active and inactive dependencies, are correlated. All other pairs get a kernel
+value of zero.</p></li>
+</ol>
+<p>With <span class="math notranslate nohighlight">\(D\)</span> dependencies, there are <span class="math notranslate nohighlight">\(2^D\)</span> possible patterns. Denoting the pattern of an
+input <span class="math notranslate nohighlight">\(x\)</span> by <span class="math notranslate nohighlight">\(P(x)\)</span> and the fixed input by <span class="math notranslate nohighlight">\(\tilde{x}\)</span>, the kernel reads:</p>
 <div class="math-wrapper docutils container">
 <div class="math notranslate nohighlight">
 \[k_{\text{dep}}(x,x') = \mathbb{1}[P(x) = P(x')]\, k(\tilde{x},\tilde{x}')\]</div>
 </div>
-<p>For example, consider a dependency <span class="math notranslate nohighlight">\(f &gt; 0.5 \rightarrow s\)</span>. With a single dependency,
-there are only two patterns: the dependency is either active or inactive. A pattern
-only records which dependencies are active, not the value of <span class="math notranslate nohighlight">\(f\)</span> that caused it.</p>
+<p>For example, consider a single dependency <span class="math notranslate nohighlight">\(f &gt; 0.5 \rightarrow s\)</span>, i.e. two patterns:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -1451,24 +1455,66 @@ only records which dependencies are active, not the value of <span class="math n
 </tbody>
 </table>
 </div>
-<ul class="simple">
-<li><p><span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(e\)</span> share the active pattern, so they are compared as usual, including <span class="math notranslate nohighlight">\(s\)</span>.</p></li>
-<li><p><span class="math notranslate nohighlight">\(b\)</span>, <span class="math notranslate nohighlight">\(c\)</span> and <span class="math notranslate nohighlight">\(d\)</span> share the inactive pattern, so their values of <span class="math notranslate nohighlight">\(s\)</span> are ignored:</p>
-<ul>
-<li><p><span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(c\)</span> become identical, i.e. <span class="math notranslate nohighlight">\(k_{\text{dep}}(b,c) = k(\tilde{b},\tilde{b})\)</span>.</p></li>
-<li><p><span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(d\)</span> are still distinguished via <span class="math notranslate nohighlight">\(f\)</span>: <span class="math notranslate nohighlight">\(k_{\text{dep}}(b,d) = k((0,0), (0.3,0))\)</span>.</p></li>
-</ul>
-</li>
-<li><p>Inputs with different patterns, i.e. one active and one inactive (e.g. <span class="math notranslate nohighlight">\(a\)</span> and <span class="math notranslate nohighlight">\(b\)</span>),
-are uncorrelated.</p></li>
-</ul>
-<p>Since inputs with different patterns are uncorrelated, the constant is never compared
-with an actual value. The causing parameter itself is not fixed, so that different
-values that make a dependency inactive can still be distinguished. All patterns share
-the same kernel and hyperparameters, and a single kernel evaluation suffices for any
-number of dependencies. The
-<a class="reference internal" href="../_autosummary/baybe.symmetries.dependency.DependencySymmetry.html#baybe.symmetries.dependency.DependencySymmetry.n_discretization_points" title="baybe.symmetries.dependency.DependencySymmetry.n_discretization_points"><code class="xref py py-attr docutils literal notranslate"><span class="pre">n_discretization_points</span></code></a> setting
-is only relevant for data augmentation.</p>
+<p>The resulting kernel matrix contains <span class="math notranslate nohighlight">\(k\)</span> on the fixed inputs for equal patterns
+(fixing) and zero otherwise (masking):</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head text-left"><p></p></th>
+<th class="head text-left"><p><span class="math notranslate nohighlight">\(a\)</span></p></th>
+<th class="head text-left"><p><span class="math notranslate nohighlight">\(b\)</span></p></th>
+<th class="head text-left"><p><span class="math notranslate nohighlight">\(c\)</span></p></th>
+<th class="head text-left"><p><span class="math notranslate nohighlight">\(d\)</span></p></th>
+<th class="head text-left"><p><span class="math notranslate nohighlight">\(e\)</span></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(a\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(k(\tilde{a},\tilde{a})\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(k(\tilde{a},\tilde{e})\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(b\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(k(\tilde{b},\tilde{b})\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(k(\tilde{b},\tilde{c})\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(k(\tilde{b},\tilde{d})\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(c\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(k(\tilde{c},\tilde{b})\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(k(\tilde{c},\tilde{c})\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(k(\tilde{c},\tilde{d})\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-odd"><td class="text-left"><p><span class="math notranslate nohighlight">\(d\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(k(\tilde{d},\tilde{b})\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(k(\tilde{d},\tilde{c})\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(k(\tilde{d},\tilde{d})\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+</tr>
+<tr class="row-even"><td class="text-left"><p><span class="math notranslate nohighlight">\(e\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(k(\tilde{e},\tilde{a})\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(0\)</span></p></td>
+<td class="text-left"><p><span class="math notranslate nohighlight">\(k(\tilde{e},\tilde{e})\)</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Since <span class="math notranslate nohighlight">\(\tilde{b} = \tilde{c}\)</span>, the inputs <span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(c\)</span> are indistinguishable, i.e. their
+different values of <span class="math notranslate nohighlight">\(s\)</span> have no effect. The causing parameter itself is not fixed, so
+<span class="math notranslate nohighlight">\(d\)</span> is still distinguished from <span class="math notranslate nohighlight">\(b\)</span> and <span class="math notranslate nohighlight">\(c\)</span> via <span class="math notranslate nohighlight">\(f\)</span>. Masking ensures that the constant
+is never compared with an actual value of <span class="math notranslate nohighlight">\(s\)</span>.</p>
+<p>Since each input is fixed according to its own pattern, a single evaluation of <span class="math notranslate nohighlight">\(k\)</span> on
+all fixed inputs followed by masking suffices, regardless of the number of patterns.
+The <a class="reference internal" href="../_autosummary/baybe.symmetries.dependency.DependencySymmetry.html#baybe.symmetries.dependency.DependencySymmetry.n_discretization_points" title="baybe.symmetries.dependency.DependencySymmetry.n_discretization_points"><code class="xref py py-attr docutils literal notranslate"><span class="pre">n_discretization_points</span></code></a>
+setting is only relevant for data augmentation.</p>
 </section>
 <section id="combining-symmetrized-kernels">
 <span id="symmetry-combinations"></span><h3>Combining Symmetrized Kernels<a class="headerlink" href="#combining-symmetrized-kernels" title="Link to this heading">¶</a></h3>

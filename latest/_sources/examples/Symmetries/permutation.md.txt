@@ -239,10 +239,6 @@ results[["Model", "Constrained"]] = results["Scenario"].str.split("|", expand=Tr
 
     
 
-    
-
-    
-
 
 ## Results
 
