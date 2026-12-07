@@ -151,8 +151,8 @@ print(recommendation)
 ```
 
     Recommendation from campaign:
-        Pressure[bar]  Temperature[degree_C]
-    16            5.0             166.666667
+       Pressure[bar]  Temperature[degree_C]
+    3            1.0             133.333333
 
 
 Add some fake results
@@ -170,11 +170,6 @@ campaign.add_measurements(recommendation)
 # Do another round of recommendation
 recommendation = campaign.recommend(batch_size=1)
 ```
-
-    [0;93m2026-12-07 20:24:19.627595064 [W:onnxruntime:Default, device_discovery.cc:164
-DiscoverDevicesForPlatform] GPU device discovery failed: device_discovery.cc:89
-ReadFileContents Failed to open file: "/sys/class/drm/card0/device/vendor"[m
-
 
 Print second round of recommendation
 

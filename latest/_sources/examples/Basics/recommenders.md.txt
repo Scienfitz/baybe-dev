@@ -248,15 +248,15 @@ print(recommendation)
     
     
     Recommended experiments: 
-               Solvent               Base                        Ligand  \
-    131  Butyornitrile     Cesium acetate  Di-tert-butylphenylphosphine   
-    167  Butyornitrile  Potassium acetate                 (t-Bu)PhCPhos   
-    11     Butyl Ester     Cesium acetate                     BrettPhos   
+               Solvent                Base                        Ligand  \
+    207  Butyornitrile  Potassium pivalate  Di-tert-butylphenylphosphine   
+    215  Butyornitrile  Potassium pivalate  Di-tert-butylphenylphosphine   
+    26     Butyl Ester      Cesium acetate  Di-tert-butylphenylphosphine   
     
          Temperature  Concentration  
-    131        105.0          0.153  
-    167        105.0          0.153  
-    11          90.0          0.153  
+    207         90.0          0.057  
+    215        120.0          0.153  
+    26         120.0          0.153  
 
 
 
@@ -269,15 +269,15 @@ print(recommendation)
     
     
     Recommended experiments with fake measured values: 
-               Solvent               Base                        Ligand  \
-    131  Butyornitrile     Cesium acetate  Di-tert-butylphenylphosphine   
-    167  Butyornitrile  Potassium acetate                 (t-Bu)PhCPhos   
-    11     Butyl Ester     Cesium acetate                     BrettPhos   
+               Solvent                Base                        Ligand  \
+    207  Butyornitrile  Potassium pivalate  Di-tert-butylphenylphosphine   
+    215  Butyornitrile  Potassium pivalate  Di-tert-butylphenylphosphine   
+    26     Butyl Ester      Cesium acetate  Di-tert-butylphenylphosphine   
     
          Temperature  Concentration      yield  
-    131        105.0          0.153   8.361356  
-    167        105.0          0.153 -15.808284  
-    11          90.0          0.153 -55.597352  
+    207         90.0          0.057  86.679966  
+    215        120.0          0.153  67.020374  
+    26         120.0          0.153 -41.930546  
 
 
 
