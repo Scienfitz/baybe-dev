@@ -249,14 +249,14 @@ print(recommendation)
     
     Recommended experiments: 
                Solvent                Base         Ligand  Temperature  \
-    195  Butyornitrile  Potassium pivalate  (t-Bu)PhCPhos        120.0   
-    14     Butyl Ester      Cesium acetate      BrettPhos        105.0   
-    220           DMAc      Cesium acetate  (t-Bu)PhCPhos        105.0   
+    190  Butyornitrile  Potassium pivalate  (t-Bu)PhCPhos         90.0   
+    356       p-Xylene     Cesium pivalate  (t-Bu)PhCPhos        105.0   
+    233           DMAc      Cesium acetate      BrettPhos        120.0   
     
          Concentration  
-    195          0.057  
-    14           0.153  
-    220          0.100  
+    190          0.100  
+    356          0.153  
+    233          0.153  
 
 
 
@@ -270,14 +270,14 @@ print(recommendation)
     
     Recommended experiments with fake measured values: 
                Solvent                Base         Ligand  Temperature  \
-    195  Butyornitrile  Potassium pivalate  (t-Bu)PhCPhos        120.0   
-    14     Butyl Ester      Cesium acetate      BrettPhos        105.0   
-    220           DMAc      Cesium acetate  (t-Bu)PhCPhos        105.0   
+    190  Butyornitrile  Potassium pivalate  (t-Bu)PhCPhos         90.0   
+    356       p-Xylene     Cesium pivalate  (t-Bu)PhCPhos        105.0   
+    233           DMAc      Cesium acetate      BrettPhos        120.0   
     
          Concentration      yield  
-    195          0.057  77.209339  
-    14           0.153 -94.927649  
-    220          0.100  33.651314  
+    190          0.100 -48.311010  
+    356          0.153 -82.485414  
+    233          0.153  46.878172  
 
 
 

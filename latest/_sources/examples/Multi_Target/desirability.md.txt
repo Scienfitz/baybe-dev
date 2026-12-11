@@ -113,9 +113,9 @@ print(recommendations)
 ```
 
        parameter
-    0   0.178796
-    1   0.150268
-    2   0.342257
+    0   0.873520
+    1   0.274425
+    2   0.075778
 
 
 ## Accessing Desirability Values
@@ -139,7 +139,7 @@ print(pd.concat([recommendations, desirability], axis=1))
 ```
 
        parameter  target_max  target_min  target_match  Desirability
-    0   0.178796          65          -8            55      0.653918
-    1   0.150268          35          -3            25      0.130002
-    2   0.342257          87          -5            48      0.827870
+    0   0.873520          65          -8            55      0.653918
+    1   0.274425          35          -3            25      0.130002
+    2   0.075778          87          -5            48      0.827870
 
